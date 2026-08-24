@@ -1,0 +1,35 @@
+name: CI/CD Pipeline - Grupo TICs
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Etapa 1: Compilación / Instalación
+      - name: 1. Compilación e Instalación (Build)
+        run: npm install
+
+      # Etapa 2: Pruebas automatizadas
+      - name: 2. Pruebas Unitarias (Test)
+        run: npm test
+
+      # Etapa 3: Despliegue simulado
+      - name: 3. Despliegue Simulado (Deploy)
+        run: |
+          mkdir -p staging
+          cp -r src staging/
+          echo "Despliegue simulado completado con éxito en el entorno de staging."
